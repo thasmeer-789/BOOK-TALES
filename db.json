@@ -1,0 +1,903 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "WEB PHANTOM",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 499,
+      "image": "/web.png",
+      "rating": 4.5
+    },
+    {
+      "id": "2",
+      "title": "TITAN GREEN",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 549,
+      "image": "/green.png",
+      "rating": 4.7
+    },
+    {
+      "id": "3",
+      "title": "STEEL VANGUARD",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 299,
+      "image": "/steel.png",
+      "rating": 4.8
+    },
+    {
+      "id": "4",
+      "title": "LIBERTY SENTINEL",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 319,
+      "image": "/liberty.png",
+      "rating": 4.9
+    },
+    {
+      "id": "5",
+      "title": "THE VANGUARD ALLIANCE",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 349,
+      "image": "/vanguard.png",
+      "rating": 4.6
+    },
+    {
+      "id": "6",
+      "title": "COSMIC RIDER",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 369,
+      "image": "/cosmic.png",
+      "rating": 4.7
+    },
+    {
+      "id": "7",
+      "title": "MUTANT FORCE",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 389,
+      "image": "/mutant.png",
+      "rating": 4.8
+    },
+    {
+      "id": "8",
+      "title": "NIGHT STRIKER",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 329,
+      "image": "/night.png",
+      "rating": 4.5
+    },
+    {
+      "id": "9",
+      "title": "STORM KING",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 359,
+      "image": "/storm.png",
+      "rating": 4.6
+    },
+    {
+      "id": "10",
+      "title": "JOURNEY INTO SHADOWS",
+      "category": "marvel",
+      "subCategory": null,
+      "price": 319,
+      "image": "/shadow.png",
+      "rating": 4.4
+    },
+    {
+      "id": "11",
+      "title": "NIGHT WARDEN",
+      "category": "dc",
+      "subCategory": null,
+      "price": 349,
+      "image": "/night-warden.png",
+      "rating": 4.7
+    },
+    {
+      "id": "12",
+      "title": "SKY SENTINEL",
+      "category": "dc",
+      "subCategory": null,
+      "price": 339,
+      "image": "/sky.png",
+      "rating": 4.5
+    },
+    {
+      "id": "13",
+      "title": "VELOCITY",
+      "category": "dc",
+      "subCategory": null,
+      "price": 299,
+      "image": "/velouity.png",
+      "rating": 4.3
+    },
+    {
+      "id": "14",
+      "title": "AMAZON PRIME",
+      "category": "dc",
+      "subCategory": null,
+      "price": 379,
+      "image": "/amazon.png",
+      "rating": 4.8
+    },
+    {
+      "id": "15",
+      "title": "TIDE LORD",
+      "category": "dc",
+      "subCategory": null,
+      "price": 329,
+      "image": "/tide.png",
+      "rating": 4.4
+    },
+    {
+      "id": "16",
+      "title": "OBSIDIAN",
+      "category": "dc",
+      "subCategory": null,
+      "price": 359,
+      "image": "/obsidian.png",
+      "rating": 4.6
+    },
+    {
+      "id": "17",
+      "title": "ARCANE WARD",
+      "category": "dc",
+      "subCategory": null,
+      "price": 369,
+      "image": "/arcane.png",
+      "rating": 4.7
+    },
+    {
+      "id": "18",
+      "title": "IRON COMMAND",
+      "category": "dc",
+      "subCategory": null,
+      "price": 389,
+      "image": "/iron.png",
+      "rating": 4.5
+    },
+    {
+      "id": "19",
+      "title": "FROSTREIGN",
+      "category": "dc",
+      "subCategory": null,
+      "price": 349,
+      "image": "/frostreign.png",
+      "rating": 4.4
+    },
+    {
+      "id": "20",
+      "title": "SKYWING",
+      "category": "dc",
+      "subCategory": null,
+      "price": 339,
+      "image": "/skywing.png",
+      "rating": 4.6
+    },
+    {
+      "id": "21",
+      "title": "ONE PIECE",
+      "category": "manga",
+      "subCategory": null,
+      "price": 419,
+      "image": "/one-piece.png",
+      "rating": 4.9
+    },
+    {
+      "id": "22",
+      "title": "NARUTO",
+      "category": "manga",
+      "subCategory": null,
+      "price": 399,
+      "image": "/naruto.png",
+      "rating": 4.8
+    },
+    {
+      "id": "23",
+      "title": "BERSERK",
+      "category": "manga",
+      "subCategory": null,
+      "price": 449,
+      "image": "/berserk.png",
+      "rating": 4.9
+    },
+    {
+      "id": "24",
+      "title": "ONE STRIKE",
+      "category": "manga",
+      "subCategory": null,
+      "price": 319,
+      "image": "/one strike.png",
+      "rating": 4.6
+    },
+    {
+      "id": "25",
+      "title": "ASCENSION",
+      "category": "manga",
+      "subCategory": null,
+      "price": 429,
+      "image": "/ascension.png",
+      "rating": 4.8
+    },
+    {
+      "id": "26",
+      "title": "VINLAND SAGA",
+      "category": "manga",
+      "subCategory": null,
+      "price": 439,
+      "image": "/vinland-saga.png",
+      "rating": 4.7
+    },
+    {
+      "id": "27",
+      "title": "SOUL LEVELING ",
+      "category": "manga",
+      "subCategory": null,
+      "price": 389,
+      "image": "/solo-leveling.png",
+      "rating": 4.6
+    },
+    {
+      "id": "28",
+      "title": "DEATH NOTE",
+      "category": "manga",
+      "subCategory": null,
+      "price": 359,
+      "image": "/death-note.png",
+      "rating": 4.8
+    },
+    {
+      "id": "29",
+      "title": "DEMON SLAYER",
+      "category": "manga",
+      "subCategory": null,
+      "price": 399,
+      "image": "/demon.png",
+      "rating": 4.7
+    },
+    {
+      "id": "30",
+      "title": "MY HERO ACADEMIA",
+      "category": "manga",
+      "subCategory": null,
+      "price": 379,
+      "image": "/my-hero.png",
+      "rating": 4.5
+    },
+    {
+      "id": "31",
+      "title": "BLEACH",
+      "category": "manga",
+      "subCategory": null,
+      "price": 459,
+      "image": "/bleach.png",
+      "rating": 4.9
+    },
+    {
+      "id": "32",
+      "title": "BLUE LOCK",
+      "category": "manga",
+      "subCategory": null,
+      "price": 329,
+      "image": "/blue-lock.png",
+      "rating": 4.4
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Demo User",
+      "email": "demo@booktales.com",
+      "password": "123456",
+      "cart": [
+        {
+          "productId": 1,
+          "qty": 1
+        }
+      ],
+      "wishlist": [
+        {
+          "productId": 3
+        }
+      ],
+      "orders": [
+        {
+          "orderId": 101,
+          "date": "2025-01-01",
+          "items": [
+            {
+              "productId": 2,
+              "qty": 1
+            }
+          ],
+          "total": 549
+        }
+      ]
+    },
+    {
+      "id": "56ed",
+      "username": "Abdul Thasmeer",
+      "email": "abdulthasmeer40@gmail.com",
+      "password": "thas4789",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-22T09:47:24.868Z",
+      "updatedAt": "2025-12-22T09:47:24.868Z"
+    },
+    {
+      "id": "48d1",
+      "username": "Abdul Thasmeer",
+      "email": "abdulthasmeer40-1@okicici",
+      "password": "THAS1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [
+        {
+          "productId": "1",
+          "qty": 2
+        }
+      ],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-23T06:26:12.758Z",
+      "updatedAt": "2025-12-24T04:11:43.080Z"
+    },
+    {
+      "id": "fb59",
+      "username": "Abdul Thasmeer",
+      "email": "abdulthasmeer@gmail.com",
+      "password": "thas1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-24T05:05:29.365Z",
+      "updatedAt": "2025-12-24T05:05:29.365Z"
+    },
+    {
+      "id": "0a7c",
+      "username": "Abdul Tha",
+      "email": "thas@gmail.com",
+      "password": "thas1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-24T05:06:19.361Z",
+      "updatedAt": "2025-12-24T05:06:19.362Z"
+    },
+    {
+      "id": "cb5a",
+      "username": "tony stark",
+      "email": "stark@gmail.com",
+      "password": "stark1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-24T05:14:20.151Z",
+      "updatedAt": "2025-12-24T05:14:20.151Z"
+    },
+    {
+      "id": "3e9a",
+      "username": "TONY STARK",
+      "email": "stark12@gmail.com",
+      "password": "stark1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [
+        {
+          "id": 1766673798116,
+          "name": "Abdul Thasmeer",
+          "phone": "09995424789",
+          "street": "kadeeja complex near kunil  jumma masjid",
+          "city": "Manjeshwar",
+          "state": "Kerala",
+          "pincode": "671121"
+        },
+        {
+          "id": 1766674797161,
+          "name": "stark",
+          "phone": "+491823676",
+          "street": "JM Road",
+          "city": "Manjeshwar",
+          "state": "Kerala",
+          "pincode": "671121"
+        }
+      ],
+      "cart": [
+        {
+          "productId": "1",
+          "qty": 3
+        }
+      ],
+      "wishlist": [
+        "14",
+        "13"
+      ],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-24T06:50:51.920Z",
+      "updatedAt": "2025-12-26T15:12:00.032Z"
+    },
+    {
+      "id": "2d29",
+      "username": "samith sam",
+      "email": "samith@gmail.com",
+      "password": "samith123",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [
+        "1"
+      ],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-25T11:58:35.124Z",
+      "updatedAt": "2025-12-25T12:02:50.144Z"
+    },
+    {
+      "id": "79c4",
+      "username": "rifana  sherin",
+      "email": "rifanasherin80@gmail.com",
+      "password": "1234rifa",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-26T04:18:38.002Z",
+      "updatedAt": "2025-12-26T04:18:38.002Z"
+    },
+    {
+      "id": "587e",
+      "username": "junaid sdfasd",
+      "email": "abc@gmail.com",
+      "password": "12345678a",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-26T15:15:03.274Z",
+      "updatedAt": "2025-12-26T15:15:03.274Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "1408",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 4
+        }
+      ],
+      "total": 400,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T10:52:34.042Z"
+    },
+    {
+      "id": "7e8c",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        },
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 200,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T10:54:01.358Z"
+    },
+    {
+      "id": "918f",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T10:54:06.999Z"
+    },
+    {
+      "id": "4042",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T11:46:53.388Z"
+    },
+    {
+      "id": "7186",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "UPI",
+      "status": "PAID",
+      "createdAt": "2025-12-25T11:56:07.122Z"
+    },
+    {
+      "id": "037a",
+      "userId": "2d29",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        },
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 300,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T12:00:28.701Z"
+    },
+    {
+      "id": "49b9",
+      "userId": "2d29",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        }
+      ],
+      "total": 200,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T12:00:38.411Z"
+    },
+    {
+      "id": "4114",
+      "userId": "2d29",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T12:00:56.698Z"
+    },
+    {
+      "id": "fc79",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "status": "PAID",
+      "createdAt": "2025-12-25T12:25:07.772Z"
+    },
+    {
+      "id": "0adf",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        }
+      ],
+      "total": 200,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-25T14:59:02.617Z"
+    },
+    {
+      "id": "68da",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-25T15:00:10.384Z"
+    },
+    {
+      "id": "39e2",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-25T15:34:02.816Z"
+    },
+    {
+      "id": "e453",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        },
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 300,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T04:53:37.996Z"
+    },
+    {
+      "id": "4a0a",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        }
+      ],
+      "total": 200,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T04:58:55.755Z"
+    },
+    {
+      "id": "4917",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T05:00:21.960Z"
+    },
+    {
+      "id": "4d23",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T05:32:51.857Z"
+    },
+    {
+      "id": "41f7",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T05:33:29.291Z"
+    },
+    {
+      "id": "e3e6",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "4",
+          "qty": 1
+        },
+        {
+          "productId": "1",
+          "qty": 1
+        },
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 300,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T14:03:51.842Z"
+    },
+    {
+      "id": "2b53",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "4",
+          "qty": 1
+        },
+        {
+          "productId": "1",
+          "qty": 1
+        },
+        {
+          "productId": "12",
+          "qty": 1
+        },
+        {
+          "productId": "3",
+          "qty": 2
+        }
+      ],
+      "total": 500,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-26T15:03:36.711Z"
+    }
+  ]
+}
