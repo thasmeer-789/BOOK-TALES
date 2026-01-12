@@ -12,21 +12,18 @@ export const CheckoutProvider = ({ children }) => {
   const [selectedAddressId, setSelectedAddressId] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState("COD");
 
-  /* =========================
-     SYNC ADDRESSES
-  ========================= */
+  // 🔹 SYNC ADDRESSES FROM USER
   useEffect(() => {
     if (user?.address) {
       setAddresses(user.address);
       setSelectedAddressId(user.address[0]?.id || null);
     } else {
       setAddresses([]);
+      setSelectedAddressId(null);
     }
   }, [user]);
 
-  /* =========================
-     ADD ADDRESS (FIXED)
-  ========================= */
+  // 🔹 ADD ADDRESS
   const addAddress = async (form) => {
     if (!user) return;
 
@@ -43,11 +40,62 @@ export const CheckoutProvider = ({ children }) => {
 
     try {
       await api.put(`/users/${user.id}`, updatedUser);
-      updateUser(updatedUser); // 🔥 sync context + localStorage
+      updateUser(updatedUser);
       setSelectedAddressId(newAddress.id);
-      toast.success("Address saved");
+      toast.success("Address added");
     } catch {
-      toast.error("Failed to save address");
+      toast.error("Failed to add address");
+    }
+  };
+
+  // 🔹 EDIT ADDRESS
+  const editAddress = async (id, updatedForm) => {
+    if (!user) return;
+
+    const updatedAddresses = addresses.map((addr) =>
+      addr.id === id ? { ...addr, ...updatedForm } : addr
+    );
+
+    const updatedUser = {
+      ...user,
+      address: updatedAddresses,
+      updatedAt: new Date().toISOString(),
+    };
+
+    try {
+      await api.put(`/users/${user.id}`, updatedUser);
+      updateUser(updatedUser);
+      toast.success("Address updated");
+    } catch {
+      toast.error("Failed to update address");
+    }
+  };
+
+  // 🔹 DELETE ADDRESS
+  const deleteAddress = async (id) => {
+    if (!user) return;
+
+    const updatedAddresses = addresses.filter(
+      (addr) => addr.id !== id
+    );
+
+    const updatedUser = {
+      ...user,
+      address: updatedAddresses,
+      updatedAt: new Date().toISOString(),
+    };
+
+    try {
+      await api.put(`/users/${user.id}`, updatedUser);
+      updateUser(updatedUser);
+
+      if (selectedAddressId === id) {
+        setSelectedAddressId(updatedAddresses[0]?.id || null);
+      }
+
+      toast.success("Address deleted");
+    } catch {
+      toast.error("Failed to delete address");
     }
   };
 
@@ -60,6 +108,8 @@ export const CheckoutProvider = ({ children }) => {
         paymentMethod,
         setPaymentMethod,
         addAddress,
+        editAddress,
+        deleteAddress,
       }}
     >
       {children}

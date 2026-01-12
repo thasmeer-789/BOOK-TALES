@@ -19,9 +19,8 @@ const Home = () => {
 
   const featuredRef = useRef(null);
 
-  /* =========================
-     FETCH PRODUCTS
-  ========================= */
+
+    //  FETCH PRODUCTS
   useEffect(() => {
     api
       .get("/products")
@@ -37,19 +36,15 @@ const Home = () => {
     );
   }
 
-  /* =========================
-     DISPLAY LOGIC
-  ========================= */
+    //  DISPLAY LOGIC
   const initialFive = products.slice(0, 5);
   const fixedTen = products.slice(0, 10);
 
   const displayedProducts = showTen ? fixedTen : initialFive;
 
-  /* =========================
-     SCROLL HELPERS
-  ========================= */
+    //  SCROLL HELPERS
   const scrollToFeatured = () => {
-    const yOffset = -80; // adjust if you have sticky navbar
+    const yOffset = -80; 
     const y =
       featuredRef.current.getBoundingClientRect().top +
       window.pageYOffset +
@@ -61,7 +56,7 @@ const Home = () => {
   return (
     <div className="space-y-20 pb-16">
 
-      {/* ================= HERO ================= */}
+      {/*HERO*/}
       <section className="rounded-3xl border-4 border-black bg-gradient-to-br from-black via-gray-900 to-black shadow-[12px_12px_0_#000] px-8 py-20 text-center">
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-widest mb-6">
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-red-500 to-blue-500">
@@ -86,7 +81,7 @@ const Home = () => {
         </button>
       </section>
 
-      {/* ================= CATEGORIES ================= */}
+      {/*CATEGORIES*/}
       <section>
         <h2 className="text-3xl font-extrabold border-b-4 border-yellow-400 inline-block pb-2">
           CATEGORIES
@@ -140,7 +135,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ================= FEATURED COMICS ================= */}
+      {/*FEATURED COMICS*/}
       <section ref={featuredRef}>
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-extrabold border-b-4 border-red-500 inline-block pb-2">

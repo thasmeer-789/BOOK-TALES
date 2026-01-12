@@ -15,10 +15,14 @@ const Checkout = () => {
     selectedAddressId,
     setSelectedAddressId,
     addAddress,
+    editAddress,
+    deleteAddress,
   } = useCheckout();
 
   const navigate = useNavigate();
+
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
   const [form, setForm] = useState({
     name: "",
@@ -29,13 +33,13 @@ const Checkout = () => {
     pincode: "",
   });
 
-  /* 🔒 AUTH GUARD */
+  // AUTH GUARD
   if (!isAuthenticated) {
     navigate("/login");
     return null;
   }
 
-  /* 🛒 EMPTY CART */
+  // EMPTY CART
   if (cart.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-32 space-y-6">
@@ -53,7 +57,7 @@ const Checkout = () => {
     );
   }
 
-  /* 💰 TOTAL */
+  // TOTAL
   const total = cart.reduce(
     (sum, item) => sum + item.qty * 100,
     0
@@ -65,6 +69,19 @@ const Checkout = () => {
       return;
     }
     navigate("/payment");
+  };
+
+  const resetForm = () => {
+    setForm({
+      name: "",
+      phone: "",
+      street: "",
+      city: "",
+      state: "",
+      pincode: "",
+    });
+    setEditingId(null);
+    setShowForm(false);
   };
 
   return (
@@ -81,43 +98,74 @@ const Checkout = () => {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-10">
-
-        {/* LEFT SIDE */}
         <div className="lg:col-span-2 space-y-8">
 
           {/* ADDRESS LIST */}
           <div className="bg-white text-black border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0_#000]">
-            <h2 className="text-2xl font-extrabold flex items-center gap-2 mb-4 text-black">
+            <h2 className="text-2xl font-extrabold flex items-center gap-2 mb-4">
               <MapPin /> Delivery Address
             </h2>
 
+            {addresses.length === 0 && (
+              <p className="font-bold text-gray-500">
+                No address added
+              </p>
+            )}
+
             {addresses.map((addr) => (
-              <label
+              <div
                 key={addr.id}
-                className={`block border-4 rounded-xl p-4 mb-4 cursor-pointer font-bold
+                className={`border-4 rounded-xl p-4 mb-4 font-bold
                   ${
                     selectedAddressId === addr.id
                       ? "border-black bg-yellow-100"
                       : "border-gray-300"
                   }`}
               >
-                <input
-                  type="radio"
-                  className="mr-3"
-                  checked={selectedAddressId === addr.id}
-                  onChange={() => setSelectedAddressId(addr.id)}
-                />
-                <p className="text-black">
-                  {addr.name} ({addr.phone})
-                </p>
-                <p className="text-sm text-black">
-                  {addr.street}, {addr.city}, {addr.state} - {addr.pincode}
-                </p>
-              </label>
+                <label className="cursor-pointer block">
+                  <input
+                    type="radio"
+                    className="mr-3"
+                    checked={selectedAddressId === addr.id}
+                    onChange={() =>
+                      setSelectedAddressId(addr.id)
+                    }
+                  />
+                  <p>
+                    {addr.name} ({addr.phone})
+                  </p>
+                  <p className="text-sm">
+                    {addr.street}, {addr.city}, {addr.state} - {addr.pincode}
+                  </p>
+                </label>
+
+                <div className="flex gap-3 mt-3">
+                  <button
+                    onClick={() => {
+                      setEditingId(addr.id);
+                      setForm(addr);
+                      setShowForm(true);
+                    }}
+                    className="px-3 py-1 bg-yellow-400 border-2 border-black rounded font-bold"
+                  >
+                    EDIT
+                  </button>
+
+                  <button
+                    onClick={() => deleteAddress(addr.id)}
+                    className="px-3 py-1 bg-red-500 text-white border-2 border-black rounded font-bold"
+                  >
+                    DELETE
+                  </button>
+                </div>
+              </div>
             ))}
 
             <button
-              onClick={() => setShowForm(!showForm)}
+              onClick={() => {
+                resetForm();
+                setShowForm(true);
+              }}
               className="flex items-center gap-2 mt-4 px-4 py-2 bg-blue-500 text-white
                          border-4 border-black rounded-xl font-bold shadow-[4px_4px_0_#000]"
             >
@@ -128,16 +176,15 @@ const Checkout = () => {
           {/* ADDRESS FORM */}
           {showForm && (
             <div className="bg-white text-black border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0_#000] space-y-4">
-              <h2 className="text-2xl font-extrabold text-black">
-                Add New Address
+              <h2 className="text-2xl font-extrabold">
+                {editingId ? "Edit Address" : "Add New Address"}
               </h2>
 
               {Object.keys(form).map((key) => (
                 <input
                   key={key}
                   placeholder={key.toUpperCase()}
-                  className="w-full p-3 border-4 border-black rounded-xl
-                             font-bold text-black placeholder-gray-500"
+                  className="w-full p-3 border-4 border-black rounded-xl font-bold"
                   value={form[key]}
                   onChange={(e) =>
                     setForm({ ...form, [key]: e.target.value })
@@ -145,46 +192,54 @@ const Checkout = () => {
                 />
               ))}
 
-              <button
-                onClick={() => {
-                  if (Object.values(form).some((v) => !v)) {
-                    toast.error("Fill all fields");
-                    return;
-                  }
+              <div className="flex gap-4">
+                <button
+                  onClick={() => {
+                    if (Object.values(form).some((v) => !v)) {
+                      toast.error("Fill all fields");
+                      return;
+                    }
 
-                  addAddress(form);
-                  setShowForm(false);
-                  setForm({
-                    name: "",
-                    phone: "",
-                    street: "",
-                    city: "",
-                    state: "",
-                    pincode: "",
-                  });
-                }}
-                className="px-6 py-3 bg-green-500 text-black
-                           border-4 border-black rounded-xl
-                           font-bold shadow-[4px_4px_0_#000]"
-              >
-                SAVE ADDRESS
-              </button>
+                    if (editingId) {
+                      editAddress(editingId, form);
+                    } else {
+                      addAddress(form);
+                    }
+
+                    resetForm();
+                  }}
+                  className="px-6 py-3 bg-green-500 text-black
+                             border-4 border-black rounded-xl
+                             font-bold shadow-[4px_4px_0_#000]"
+                >
+                  SAVE ADDRESS
+                </button>
+
+                <button
+                  onClick={resetForm}
+                  className="px-6 py-3 bg-gray-300 text-black
+                             border-4 border-black rounded-xl
+                             font-bold shadow-[4px_4px_0_#000]"
+                >
+                  CANCEL
+                </button>
+              </div>
             </div>
           )}
         </div>
 
-        {/* RIGHT — ORDER SUMMARY */}
+        {/* ORDER SUMMARY */}
         <div className="bg-white text-black border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0_#000] h-fit space-y-6">
-          <h2 className="text-2xl font-extrabold text-black">
+          <h2 className="text-2xl font-extrabold">
             Order Summary
           </h2>
 
-          <div className="flex justify-between font-bold text-black">
+          <div className="flex justify-between font-bold">
             <span>Items</span>
             <span>{cart.length}</span>
           </div>
 
-          <div className="flex justify-between text-2xl font-extrabold border-t pt-4 text-black">
+          <div className="flex justify-between text-2xl font-extrabold border-t pt-4">
             <span>Total</span>
             <span>₹{total}</span>
           </div>
@@ -198,7 +253,6 @@ const Checkout = () => {
             CONTINUE TO PAYMENT <ArrowRight className="inline ml-2" />
           </button>
         </div>
-
       </div>
     </div>
   );

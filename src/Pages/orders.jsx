@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronDown, ChevronUp, ShoppingCart } from "lucide-react";
+import { ArrowLeft, ShoppingCart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
@@ -12,7 +13,16 @@ const Orders = () => {
 
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
 
+  /* AUTH GUARD */
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate("/login");
+    }
+  }, [isAuthenticated, navigate]);
+
+  /* FETCH DATA */
   useEffect(() => {
     Promise.all([
       api.get("/orders"),
@@ -31,35 +41,36 @@ const Orders = () => {
 
   const handleReorder = (order) => {
     order.items.forEach((item) => {
-      addToCart(item.productId, item.qty);
+      addToCart(item.productId);
     });
     navigate("/cart");
   };
 
   if (loading) {
     return (
-      <div className="text-center py-20 font-bold">
+      <div className="text-center py-20 font-bold text-black">
         Loading your orders...
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-16 space-y-6">
+    <div className="max-w-4xl mx-auto pb-16 space-y-6 text-black">
 
       {/* HEADER */}
       <div className="flex items-center gap-3">
         <button
           onClick={() => navigate("/profile")}
-          className="flex items-center gap-1 font-bold hover:text-yellow-400"
+          className="flex items-center gap-1 font-bold text-black"
         >
           <ArrowLeft />
           Back
         </button>
-        <h1 className="text-3xl font-extrabold">My Orders</h1>
+        <h1 className="text-3xl font-extrabold text-black">
+          My Orders
+        </h1>
       </div>
 
-      {/* ORDERS */}
       {orders.map((order) => {
         const firstProduct = products.find(
           (p) => p.id === order.items[0]?.productId
@@ -69,66 +80,50 @@ const Orders = () => {
           <div
             key={order.id}
             className="border-2 border-black rounded-xl
-            bg-white shadow-[4px_4px_0_#000]"
+                       bg-white shadow-[4px_4px_0_#000]"
           >
             {/* SUMMARY */}
             <div className="flex justify-between items-center p-4">
-
               <div className="flex items-center gap-4">
                 {firstProduct && (
                   <img
                     src={firstProduct.image}
                     alt={firstProduct.title}
                     className="w-14 h-20 object-cover
-                    border-2 border-black rounded"
+                               border-2 border-black rounded"
                   />
                 )}
 
                 <div>
-                  <p className="font-bold">
+                  <p className="font-bold text-black">
                     Order #{order.id}
                   </p>
-
-                  {/* ✅ PRODUCT NAME SHOWN HERE */}
-                  <p className="text-sm font-bold text-gray-800">
+                  <p className="text-sm font-bold text-black">
                     {firstProduct?.title}
                   </p>
-
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm font-bold text-black">
                     {new Date(order.createdAt).toLocaleString()}
                   </p>
-
-                  <p className="text-sm font-bold">
+                  <p className="text-sm font-bold text-black">
                     Total: ₹{order.total}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <span className="px-3 py-1 text-xs font-bold
-                bg-green-100 text-green-700 rounded-full">
-                  {order.status}
-                </span>
-
-                {/* ✅ YELLOW VIEW BUTTON */}
-                <button
-                  onClick={() => toggleView(order.id)}
-                  className="px-4 py-1.5 text-sm font-extrabold
-                  bg-yellow-400 text-black
-                  border-2 border-black rounded-md
-                  shadow-[2px_2px_0_#000]
-                  hover:-translate-y-0.5 transition"
-                >
-                  {openId === order.id ? "Hide" : "View"}
-                </button>
-              </div>
+              <button
+                onClick={() => toggleView(order.id)}
+                className="px-4 py-1.5 text-sm font-extrabold
+                           bg-yellow-400 text-black
+                           border-2 border-black rounded-md
+                           shadow-[2px_2px_0_#000]"
+              >
+                {openId === order.id ? "Hide" : "View"}
+              </button>
             </div>
 
             {/* DROPDOWN */}
             {openId === order.id && (
-              <div className="border-t-2 border-black p-4
-              bg-gray-50 space-y-4">
-
+              <div className="border-t-2 border-black p-4 bg-white space-y-4">
                 {order.items.map((item) => {
                   const product = products.find(
                     (p) => p.id === item.productId
@@ -138,20 +133,22 @@ const Orders = () => {
                   return (
                     <div
                       key={item.productId}
-                      className="flex items-center gap-4"
+                      className="flex items-center gap-4 text-black"
                     >
                       <img
                         src={product.image}
                         alt={product.title}
                         className="w-16 h-22 object-cover
-                        border-2 border-black rounded"
+                                   border-2 border-black rounded"
                       />
                       <div>
-                        <p className="font-bold">{product.title}</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="font-bold text-black">
+                          {product.title}
+                        </p>
+                        <p className="text-sm font-bold text-black">
                           Qty: {item.qty}
                         </p>
-                        <p className="font-bold">
+                        <p className="font-bold text-black">
                           ₹{product.price}
                         </p>
                       </div>
@@ -159,36 +156,16 @@ const Orders = () => {
                   );
                 })}
 
-                {order.address && (
-                  <div>
-                    <p className="font-bold">Shipping Address</p>
-                    <p className="text-sm text-gray-600">
-                      {order.address}
-                    </p>
-                  </div>
-                )}
-
-                <div className="flex justify-between items-center">
-                  <p className="font-bold">
-                    Payment: {order.paymentMethod}
-                  </p>
-                  <p className="font-extrabold">
-                    Total: ₹{order.total}
-                  </p>
-                </div>
-
                 <button
                   onClick={() => handleReorder(order)}
                   className="w-full flex items-center justify-center gap-2
-                  px-4 py-3 bg-yellow-400 text-black font-extrabold
-                  border-2 border-black rounded-lg
-                  shadow-[2px_2px_0_#000]
-                  hover:-translate-y-0.5 transition"
+                             px-4 py-3 bg-yellow-400 text-black font-extrabold
+                             border-2 border-black rounded-lg
+                             shadow-[2px_2px_0_#000]"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   Reorder
                 </button>
-
               </div>
             )}
           </div>

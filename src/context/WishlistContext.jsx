@@ -9,7 +9,7 @@ export const WishlistProvider = ({ children }) => {
   const { user, isAuthenticated } = useAuth();
   const [wishlist, setWishlist] = useState([]);
 
- 
+  /* LOAD WISHLIST FROM USER */
   useEffect(() => {
     if (isAuthenticated && user?.wishlist) {
       setWishlist(user.wishlist);
@@ -18,7 +18,7 @@ export const WishlistProvider = ({ children }) => {
     }
   }, [user, isAuthenticated]);
 
-
+  /* TOGGLE WISHLIST */
   const toggleWishlist = async (productId) => {
     if (!isAuthenticated) return;
 
@@ -28,12 +28,14 @@ export const WishlistProvider = ({ children }) => {
       updatedWishlist = wishlist.filter(
         (id) => id !== productId
       );
-      toast.success("Removed from wishlist ❤️");
+      toast.success("Removed from wishlist ");
     } else {
       updatedWishlist = [...wishlist, productId];
-toast.success("Moved to cart 🛒");
+      toast.success("Added to wishlist ");
     }
+
     setWishlist(updatedWishlist);
+
     await api.put(`/users/${user.id}`, {
       ...user,
       wishlist: updatedWishlist,
@@ -41,8 +43,29 @@ toast.success("Moved to cart 🛒");
     });
   };
 
+  /* CLEAR ENTIRE WISHLIST */
+  const clearWishlist = async () => {
+    if (!isAuthenticated) return;
+
+    setWishlist([]);
+
+    await api.put(`/users/${user.id}`, {
+      ...user,
+      wishlist: [],
+      updatedAt: new Date().toISOString(),
+    });
+
+    toast.success("Wishlist cleared ");
+  };
+
   return (
-    <WishlistContext.Provider value={{ wishlist, toggleWishlist }}>
+    <WishlistContext.Provider
+      value={{
+        wishlist,
+        toggleWishlist,
+        clearWishlist, 
+      }}
+    >
       {children}
     </WishlistContext.Provider>
   );

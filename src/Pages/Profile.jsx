@@ -23,24 +23,32 @@ const Profile = () => {
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
 
-  /* =========================
-     SAFE REDIRECT
-  ========================= */
+  // 🔹 PROFILE EDIT STATES
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedName, setEditedName] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  // SAFE REDIRECT
   useEffect(() => {
     if (!loading && !user) {
       navigate("/login");
     }
   }, [user, loading, navigate]);
 
-  /* =========================
-     FETCH ORDERS
-  ========================= */
+  // FETCH ORDERS
   useEffect(() => {
     if (user?.id) {
       api
         .get(`/orders?userId=${user.id}&_sort=createdAt&_order=desc`)
         .then((res) => setOrders(res.data))
         .finally(() => setOrdersLoading(false));
+    }
+  }, [user]);
+
+  // SYNC USERNAME
+  useEffect(() => {
+    if (user?.username) {
+      setEditedName(user.username);
     }
   }, [user]);
 
@@ -54,17 +62,16 @@ const Profile = () => {
 
   if (!user) return null;
 
-  /* =========================
-     DERIVED DATA (FIXED)
-  ========================= */
   const totalOrders = orders.length;
-
   const totalSpent = orders.reduce(
     (sum, o) => sum + Number(o.total || 0),
     0
   );
 
-  const cartItemsCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const cartItemsCount = cart.reduce(
+    (sum, i) => sum + i.qty,
+    0
+  );
   const wishlistCount = wishlist.length;
 
   const recentOrders = orders.slice(0, 3);
@@ -111,12 +118,74 @@ const Profile = () => {
               </span>
             </div>
 
-            <h2 className="text-2xl font-bold">{user.username}</h2>
+            {/* USERNAME */}
+            {!isEditing ? (
+              <h2 className="text-2xl font-bold">
+                {user.username}
+              </h2>
+            ) : (
+              <input
+                value={editedName}
+                onChange={(e) =>
+                  setEditedName(e.target.value)
+                }
+                className="w-full text-center text-2xl font-bold
+                           bg-gray-800 border-2 border-yellow-400
+                           rounded-lg px-3 py-1 focus:outline-none"
+              />
+            )}
 
+            {/* EMAIL */}
             <p className="flex justify-center items-center gap-2 text-gray-400 mt-2">
               <Mail className="w-4 h-4" />
               {user.email}
             </p>
+
+            {/* EDIT BUTTONS */}
+            <div className="mt-4 flex gap-3 justify-center">
+              {!isEditing ? (
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="px-4 py-2 bg-yellow-400 text-black font-bold
+                             border-3 border-black rounded-lg
+                             shadow-[3px_3px_0_#000]"
+                >
+                  EDIT PROFILE
+                </button>
+              ) : (
+                <>
+                  <button
+                    disabled={saving}
+                    onClick={async () => {
+                      setSaving(true);
+                      await api.patch(`/users/${user.id}`, {
+                        username: editedName,
+                      });
+                      user.username = editedName;
+                      setIsEditing(false);
+                      setSaving(false);
+                    }}
+                    className="px-4 py-2 bg-green-500 text-black font-bold
+                               border-3 border-black rounded-lg
+                               shadow-[3px_3px_0_#000]"
+                  >
+                    SAVE
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setEditedName(user.username);
+                      setIsEditing(false);
+                    }}
+                    className="px-4 py-2 bg-red-500 text-black font-bold
+                               border-3 border-black rounded-lg
+                               shadow-[3px_3px_0_#000]"
+                  >
+                    CANCEL
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           {/* COLLECTOR STATS */}
@@ -135,7 +204,6 @@ const Profile = () => {
 
         {/* RIGHT */}
         <div className="lg:col-span-2 border-4 border-black rounded-2xl bg-black p-6 shadow-[8px_8px_0_#000]">
-
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-2xl font-extrabold flex items-center gap-2">
               <Package />
@@ -176,7 +244,6 @@ const Profile = () => {
             </div>
           )}
 
-          {/* VIEW ALL ORDERS */}
           {orders.length > 3 && (
             <div className="text-center mt-6">
               <button
@@ -194,8 +261,6 @@ const Profile = () => {
     </div>
   );
 };
-
-/* HELPERS */
 
 const Stat = ({ label, value }) => (
   <div className="flex justify-between items-center mb-3">

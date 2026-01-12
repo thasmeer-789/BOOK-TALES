@@ -1,116 +1,101 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "../api/api";
 import toast from "react-hot-toast";
-import { useAuth } from "./AuthContext"; // ✅ ADD
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext();
-const CART_KEY = "booktales_cart";
+const getCartKey = (userId) => `booktales_cart_${userId}`;
 
 export const CartProvider = ({ children }) => {
-  const { isAuthenticated } = useAuth(); // ✅ ADD (GUARD)
+  const { user, isAuthenticated } = useAuth();
+  const [cart, setCart] = useState([]);
 
-  // Load cart from localStorage
-  const [cart, setCart] = useState(() => {
-    const stored = localStorage.getItem(CART_KEY);
-    return stored ? JSON.parse(stored) : [];
-  });
-
-  // Sync cart → localStorage
+  /* LOAD CART PER USER */
   useEffect(() => {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  }, [cart]);
-
-  // Optional DB sync
-  useEffect(() => {
-    api.get("/cart").then((res) => {
-      if (res.data && res.data.length > 0) {
-        setCart(res.data);
-      }
-    });
-  }, []);
-
-  /* =========================
-     ADD TO CART
-  ========================= */
-  const addToCart = async (productId) => {
-    if (!isAuthenticated) return;
-
-    let updatedCart = [...cart];
-
-    const index = updatedCart.findIndex(
-      (item) => String(item.productId) === String(productId)
-    );
-
-    if (index !== -1) {
-      updatedCart[index].qty += 1;
-    } else {
-      updatedCart.push({ productId, qty: 1 });
+    if (!isAuthenticated || !user?.id) {
+      setCart([]);
+      return;
     }
 
-    setCart(updatedCart);
-    toast.success("ITEM ADDED TO CART 🛒"); // ✅ only runs if logged in
+    const stored = localStorage.getItem(getCartKey(user.id));
+    setCart(stored ? JSON.parse(stored) : []);
+  }, [isAuthenticated, user?.id]);
 
-    try {
-      await api.put("/cart", updatedCart);
-    } catch {
-      console.error("Cart API sync failed");
+  /* SAVE CART PER USER */
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) return;
+    localStorage.setItem(getCartKey(user.id), JSON.stringify(cart));
+  }, [cart, isAuthenticated, user?.id]);
+
+  /* CHECK (UI ONLY) */
+  const isInCart = (productId) =>
+    cart.some((i) => String(i.productId) === String(productId));
+
+  /* ADD OR INCREASE QTY */
+  const addToCart = (productId) => {
+    if (!isAuthenticated) {
+      toast.error("Please login to add items");
+      return;
     }
-  };
 
-  /* =========================
-     DECREMENT
-  ========================= */
-  const decrementCart = async (productId) => {
-    if (!isAuthenticated) return; // ✅ guard
 
-    let updatedCart = [...cart];
-
-    const index = updatedCart.findIndex(
-      (item) => String(item.productId) === String(productId)
-    );
-
-    if (index === -1) return;
-
-    if (updatedCart[index].qty > 1) {
-      updatedCart[index].qty -= 1;
-    } else {
-      updatedCart = updatedCart.filter(
-        (item) => String(item.productId) !== String(productId)
+    setCart((prev) => {
+      const index = prev.findIndex(
+        (i) => String(i.productId) === String(productId)
       );
-    }
 
-    setCart(updatedCart);
-
-    try {
-      await api.put("/cart", updatedCart);
-    } catch {
-      console.error("Cart API sync failed");
-    }
+      if (index !== -1) {
+        const updated = [...prev];
+        updated[index] = {
+          ...updated[index],
+          qty: updated[index].qty + 1,
+        };
+        return updated;
+      }
+      
+      return [...prev, { productId, qty: 1 }];
+      
+    });
   };
 
-  /* =========================
-     REMOVE
-  ========================= */
-  const removeFromCart = async (productId) => {
-    if (!isAuthenticated) return; // ✅ guard
-
-    const updatedCart = cart.filter(
-      (item) => String(item.productId) !== String(productId)
+  /* DECREMENT QTY */
+  const decrementCart = (productId) => {
+    setCart((prev) =>
+      prev
+        .map((i) =>
+          String(i.productId) === String(productId)
+            ? { ...i, qty: i.qty - 1 }
+            : i
+        )
+        .filter((i) => i.qty > 0)
     );
+  };
 
-    setCart(updatedCart);
-    toast.success("ITEM REMOVED FROM CART 🗑️");
+  /* REMOVE SINGLE ITEM */
+  const removeFromCart = (productId) => {
+    setCart((prev) =>
+      prev.filter(
+        (i) => String(i.productId) !== String(productId)
+      )
+    );
+    toast.success("Item removed ");
+  };
 
-    try {
-      await api.put("/cart", updatedCart);
-    } catch {
-      console.error("Cart API sync failed");
-    }
+  /*CLEAR ENTIRE CART */
+  const clearCart = () => {
+    setCart([]);
+    toast.success("Cart cleared 🧹");
   };
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, decrementCart, removeFromCart }}
+      value={{
+        cart,
+        addToCart,
+        decrementCart,
+        removeFromCart,
+        clearCart,
+        isInCart,
+      }}
     >
       {children}
     </CartContext.Provider>

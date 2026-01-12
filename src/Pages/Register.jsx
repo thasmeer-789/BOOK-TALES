@@ -1,8 +1,16 @@
-import React from "react";
+import { useState } from "react";
 import { Formik, Form, Field } from "formik";
 import { SignupValidation } from "../Pages/SignupValidation";
 import { useNavigate } from "react-router-dom";
-import { User, Mail, Lock, Shield, AlertCircle, Rocket } from "lucide-react";
+import {
+  User,
+  Mail,
+  Lock,
+  Shield,
+  Rocket,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const initialValues = {
@@ -15,13 +23,15 @@ const initialValues = {
 
 function Register() {
   const navigate = useNavigate();
-  const { register, authLoading, authError, setAuthError } = useAuth();
+  const { register, authLoading, setAuthError } = useAuth();
+
+  // PASSWORD TOGGLE STATE (SAFE)
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black px-4 py-10">
       <div className="w-full max-w-2xl">
-
-        {/* 🔥 HEADER */}
+        {/* HEADER */}
         <div className="text-center mb-10">
           <h1 className="text-5xl font-extrabold tracking-widest">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-red-500 to-blue-500">
@@ -33,13 +43,11 @@ function Register() {
           </p>
         </div>
 
-        {/* 🟦 COMIC PANEL*/}
+        {/* FORM CARD */}
         <div className="relative">
-          {/* Glow */}
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur opacity-30"></div>
 
-          <div className="relative bg-gray-900 border-4 border-blue-500 rounded-2xl shadow-[12px_12px_0_#2563eb] p-8"> 
-
+          <div className="relative bg-gray-900 border-4 border-blue-500 rounded-2xl shadow-[12px_12px_0_#2563eb] p-8">
             <Formik
               initialValues={initialValues}
               validationSchema={SignupValidation}
@@ -62,16 +70,6 @@ function Register() {
             >
               {({ errors, touched, isSubmitting }) => (
                 <Form className="space-y-6">
-
-                  {/* ❌ AUTH ERROR
-                  {authError && (
-                    <div className="flex items-center gap-2 bg-red-500/10 border-2 border-red-500 text-red-400 px-4 py-3 rounded-xl">
-                      <AlertCircle className="w-5 h-5" />
-                      <span className="font-bold">{authError}</span>
-                    </div>
-                  )} */}
-
-                  {/* NAME */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Input
                       icon={<User />}
@@ -91,7 +89,6 @@ function Register() {
                     />
                   </div>
 
-                  {/* EMAIL */}
                   <Input
                     icon={<Mail />}
                     name="email"
@@ -101,17 +98,47 @@ function Register() {
                     touched={touched.email}
                   />
 
-                  {/* PASSWORD */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Input
-                      icon={<Lock />}
-                      name="pass"
-                      type="password"
-                      label="PASSWORD"
-                      placeholder="••••••••"
-                      error={errors.pass}
-                      touched={touched.pass}
-                    />
+                    {/* PASSWORD WITH TOGGLE */}
+                    <div>
+                      <label className="flex items-center gap-2 mb-2 font-bold text-white">
+                        <span className="text-yellow-400">
+                          <Lock />
+                        </span>
+                        PASSWORD
+                      </label>
+
+                      <div className="relative">
+                        <Field
+                          name="pass"
+                          type={showPassword ? "text" : "password"}
+                          placeholder="••••••••"
+                          className="w-full px-4 py-3 pr-12 bg-gray-800 border-3 border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/50 transition"
+                        />
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setShowPassword((p) => !p)
+                          }
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                        >
+                          {showPassword ? (
+                            <EyeOff size={18} />
+                          ) : (
+                            <Eye size={18} />
+                          )}
+                        </button>
+                      </div>
+
+                      {errors.pass && touched.pass && (
+                        <p className="mt-1 text-red-400 text-sm font-bold">
+                          {errors.pass}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* CONFIRM PASSWORD */}
                     <Input
                       icon={<Shield />}
                       name="cpass"
@@ -123,7 +150,6 @@ function Register() {
                     />
                   </div>
 
-                  {/* 🚀 SUBMIT */}
                   <button
                     type="submit"
                     disabled={isSubmitting || authLoading}
@@ -142,7 +168,6 @@ function Register() {
                     )}
                   </button>
 
-                  {/* LOGIN */}
                   <div className="text-center pt-4 border-t border-gray-700">
                     <p className="text-gray-400 mb-2">
                       ALREADY A HERO?
@@ -155,7 +180,6 @@ function Register() {
                       POWER UP & LOGIN →
                     </button>
                   </div>
-
                 </Form>
               )}
             </Formik>
@@ -166,7 +190,7 @@ function Register() {
   );
 }
 
-/* 🧩 INPUT COMPONENT */
+/* INPUT COMPONENT */
 const Input = ({ icon, label, error, touched, ...props }) => (
   <div>
     <label className="flex items-center gap-2 mb-2 font-bold text-white">
@@ -178,7 +202,9 @@ const Input = ({ icon, label, error, touched, ...props }) => (
       className="w-full px-4 py-3 bg-gray-800 border-3 border-gray-700 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/50 transition"
     />
     {error && touched && (
-      <p className="mt-1 text-red-400 text-sm font-bold">{error}</p>
+      <p className="mt-1 text-red-400 text-sm font-bold">
+        {error}
+      </p>
     )}
   </div>
 );

@@ -1,8 +1,9 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "./Components/Layout";
 
+/* USER PAGES */
 import Home from "./Pages/Home";
 import Category from "./Pages/Category";
 import Login from "./Pages/Login";
@@ -17,6 +18,14 @@ import Orders from "./Pages/orders";
 import OrderDetails from "./Pages/orderDetails";
 import OrderSuccess from "./Pages/orderSuccess";
 
+/* ADMIN */
+import AdminRoute from "./admin/AdminRoute";
+import AdminLayout from "./admin/AdminLayout";
+
+import AdminDashboard from "./admin/pages/AdminDashboard";
+import AdminProducts from "./admin/pages/AdminProducts";
+import AdminOrders from "./admin/pages/AdminOrders";
+import AdminUsers from "./admin/pages/AdminUsers";
 
 import { Toaster } from "react-hot-toast";
 
@@ -34,7 +43,7 @@ function App() {
       />
 
       <Routes>
-        {/* 🔒 PAGES WITH NAVBAR + FOOTER */}
+        {/* USER SIDE */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/category/:id" element={<Category />} />
@@ -48,13 +57,22 @@ function App() {
           <Route path="/orders/:id" element={<OrderDetails />} />
           <Route path="/order-success/:id" element={<OrderSuccess />} />
         </Route>
-         
-        {/* 🔓 AUTH PAGES (NO NAVBAR) */}
+
+        {/* AUTH */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-       
 
+        {/* ADMIN SIDE */}
+        <Route path="/admin" element={<AdminRoute />}>
+  <Route element={<AdminLayout />}>
+    <Route index element={<Navigate to="dashboard" replace />} />
+    <Route path="dashboard" element={<AdminDashboard />} />
+    <Route path="products" element={<AdminProducts />} />
+    <Route path="orders" element={<AdminOrders />} />
+    <Route path="users" element={<AdminUsers />} />
+  </Route>
 
+        </Route>
       </Routes>
     </>
   );

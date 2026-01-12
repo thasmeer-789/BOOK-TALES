@@ -17,15 +17,13 @@ const Navbar = () => {
     <nav className="sticky top-0 z-50 bg-black border-b-4 border-yellow-400 shadow-[0_8px_0_#000]">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
-        {/* 🟨 LOGO */}
         <Link
           to="/"
           className="text-3xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-red-500 to-blue-500 hover:scale-105 transition"
         >
           BOOK-TALES
         </Link>
-
-        {/* 📚 CATEGORIES */}
+        {/* category */}
         <div className="hidden md:flex items-center gap-6 ml-10">
           <Link to="/category/marvel" className="font-extrabold text-yellow-400 hover:text-red-500 transition">
             MARVEL
@@ -38,12 +36,11 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
 
           {isAuthenticated ? (
             <>
-              {/* ❤️ Wishlist */}
+            {/* wishlist */}
               <Link to="/wishlist" className="relative comic-icon border-pink-500 text-pink-500">
                 <Heart />
                 {wishlistCount > 0 && (
@@ -52,8 +49,7 @@ const Navbar = () => {
                   </span>
                 )}
               </Link>
-
-              {/* 🛒 Cart */}
+              {/* Cart */}
               <Link to="/cart" className="relative comic-icon border-blue-500 text-blue-500">
                 <ShoppingCart />
                 {cartCount > 0 && (
@@ -62,8 +58,7 @@ const Navbar = () => {
                   </span>
                 )}
               </Link>
-
-              {/* 👤 Profile */}
+              {/* profile */}
               <Link
                 to="/profile"
                 className="flex items-center gap-2 px-4 py-2 bg-yellow-400 border-4 border-black text-black rounded-xl shadow-[4px_4px_0_#000] font-bold hover:-translate-y-1 transition"
@@ -71,8 +66,7 @@ const Navbar = () => {
                 <User className="w-5 h-5" />
                 <span className="hidden md:block">{user?.username}</span>
               </Link>
-
-              {/* 🚪 Logout */}
+              {/* logout */}
               <button
                 onClick={logout}
                 className="comic-icon border-red-600 text-red-600"

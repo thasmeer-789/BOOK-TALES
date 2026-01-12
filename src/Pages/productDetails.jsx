@@ -18,9 +18,7 @@ const ProductDetails = () => {
   const { wishlist, toggleWishlist } = useWishlist();
   const { isAuthenticated } = useAuth();
 
-  /* =========================
-     FETCH PRODUCT
-  ========================= */
+    //  FETCH PRODUCT
   useEffect(() => {
     api
       .get(`/products/${id}`)
@@ -55,9 +53,7 @@ const ProductDetails = () => {
 
   const isWishlisted = wishlist.includes(product.id);
 
-  /* =========================
-     BUY NOW HANDLER
-  ========================= */
+    //  BUY NOW HANDLER
   const handleBuyNow = () => {
     if (!isAuthenticated) {
       navigate("/login");
@@ -71,7 +67,7 @@ const ProductDetails = () => {
   return (
     <div className="max-w-6xl mx-auto pb-16 space-y-12">
 
-      {/* 🔙 BACK */}
+      {/* BACK */}
       <button
         onClick={() => navigate(-1)}
         className="flex items-center gap-2 font-bold hover:text-yellow-400"

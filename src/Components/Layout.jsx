@@ -5,16 +5,10 @@ import Footer from "./Footer";
 const MainLayout = () => {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-900 to-black text-white">
-
-      {/* NAVBAR */}
       <Navbar />
-
-      {/* PAGE CONTENT */}
       <main className="flex-1 container mx-auto px-4 py-8">
         <Outlet />
       </main>
-
-      {/* FOOTER */}
       <Footer />
     </div>
   );

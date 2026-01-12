@@ -20,7 +20,7 @@ const Payment = () => {
 
   const navigate = useNavigate();
 
-  /* LOCAL INPUT STATE (UI ONLY) */
+  // LOCAL INPUT STATE (UI ONLY) 
   const [upiId, setUpiId] = useState("");
   const [card, setCard] = useState({
     number: "",
@@ -29,7 +29,7 @@ const Payment = () => {
     cvv: "",
   });
 
-  /* 🔒 AUTH GUARD */
+  // AUTH GUARD 
   if (!isAuthenticated) {
     navigate("/login");
     return null;
@@ -44,7 +44,7 @@ const Payment = () => {
     return null;
   }
 
-  /* 💰 TOTAL */
+  // TOTAL 
   const total = cart.reduce(
     (sum, item) => sum + item.qty * 100,
     0

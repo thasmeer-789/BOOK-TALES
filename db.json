@@ -291,6 +291,22 @@
   ],
   "users": [
     {
+      "id": "2",
+      "name": "Admin",
+      "email": "admin@booktales.com",
+      "password": "admin123",
+      "role": "admin",
+      "cart": [
+        {
+          "productId": "13",
+          "qty": 1
+        }
+      ],
+      "orders": [],
+      "updatedAt": "2026-01-10T10:35:48.789Z",
+      "isBlocked": false
+    },
+    {
       "id": "1",
       "name": "Demo User",
       "email": "demo@booktales.com",
@@ -409,19 +425,19 @@
       "profileImage": "",
       "address": [
         {
-          "id": 1766673798116,
-          "name": "Abdul Thasmeer",
-          "phone": "09995424789",
-          "street": "kadeeja complex near kunil  jumma masjid",
-          "city": "Manjeshwar",
-          "state": "Kerala",
-          "pincode": "671121"
-        },
-        {
           "id": 1766674797161,
           "name": "stark",
           "phone": "+491823676",
           "street": "JM Road",
+          "city": "Manjeshwar",
+          "state": "Kerala",
+          "pincode": "671333"
+        },
+        {
+          "id": 1766918459884,
+          "name": "hheeheheh",
+          "phone": "09995424789",
+          "street": "kadeeja complex near kunil  jumma masjid",
           "city": "Manjeshwar",
           "state": "Kerala",
           "pincode": "671121"
@@ -433,14 +449,11 @@
           "qty": 3
         }
       ],
-      "wishlist": [
-        "14",
-        "13"
-      ],
+      "wishlist": [],
       "orders": [],
       "isBlocked": false,
       "createdAt": "2025-12-24T06:50:51.920Z",
-      "updatedAt": "2025-12-26T15:12:00.032Z"
+      "updatedAt": "2025-12-30T10:06:06.507Z"
     },
     {
       "id": "2d29",
@@ -488,6 +501,83 @@
       "isBlocked": false,
       "createdAt": "2025-12-26T15:15:03.274Z",
       "updatedAt": "2025-12-26T15:15:03.274Z"
+    },
+    {
+      "id": "9342",
+      "username": "dwnSyndrom Affrah",
+      "email": "dwnsyndrom@gmail.com",
+      "password": "affrah1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-27T04:49:08.709Z",
+      "updatedAt": "2025-12-27T04:49:08.709Z"
+    },
+    {
+      "id": "c815",
+      "username": "hashin nadin",
+      "email": "a@gmail.com",
+      "password": "1234a123",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [
+        "27"
+      ],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-27T11:47:20.350Z",
+      "updatedAt": "2025-12-27T11:48:16.213Z"
+    },
+    {
+      "id": "63f6",
+      "username": "Abdul Thasmeer",
+      "email": "abdulmahsook@gmail.com",
+      "password": "mahsook123",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-27T12:08:43.323Z",
+      "updatedAt": "2025-12-27T12:08:43.323Z"
+    },
+    {
+      "id": "6e01",
+      "username": "aaa ddd",
+      "email": "aa@gmail",
+      "password": "qqqq1111",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-30T06:39:49.581Z",
+      "updatedAt": "2025-12-30T06:39:49.581Z"
+    },
+    {
+      "id": "b032",
+      "username": "aaa aaaa",
+      "email": "aaa@gmail.com",
+      "password": "thas1234",
+      "role": "user",
+      "profileImage": "",
+      "address": [],
+      "cart": [],
+      "wishlist": [],
+      "orders": [],
+      "isBlocked": false,
+      "createdAt": "2025-12-30T07:38:21.404Z",
+      "updatedAt": "2025-12-30T07:38:21.404Z"
     }
   ],
   "orders": [
@@ -734,7 +824,7 @@
         "state": "Kerala",
         "pincode": "671121"
       },
-      "status": "PAID",
+      "status": "PENDING",
       "createdAt": "2025-12-26T04:53:37.996Z"
     },
     {
@@ -898,6 +988,260 @@
       },
       "status": "PAID",
       "createdAt": "2025-12-26T15:03:36.711Z"
+    },
+    {
+      "id": "1024",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-28T10:41:22.803Z"
+    },
+    {
+      "id": "76bf",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        },
+        {
+          "productId": "23",
+          "qty": 1
+        },
+        {
+          "productId": "4",
+          "qty": 1
+        },
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 400,
+      "paymentMethod": "UPI",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-28T10:44:23.704Z"
+    },
+    {
+      "id": "e616",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 2
+        }
+      ],
+      "total": 200,
+      "paymentMethod": "UPI",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-29T03:06:51.983Z"
+    },
+    {
+      "id": "9453",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 2
+        },
+        {
+          "productId": "12",
+          "qty": 1
+        }
+      ],
+      "total": 300,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766673798116,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2025-12-29T09:41:54.181Z"
+    },
+    {
+      "id": "6905",
+      "userId": "6f91",
+      "items": [
+        {
+          "productId": "13",
+          "qty": 1
+        },
+        {
+          "productId": "12",
+          "qty": 1
+        },
+        {
+          "productId": "15",
+          "qty": 1
+        }
+      ],
+      "total": 300,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1768033578671,
+        "name": "Abdul Thasmeer",
+        "phone": "09995424789",
+        "street": "kadeeja complex near kunil  jumma masjid",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671121"
+      },
+      "status": "PAID",
+      "createdAt": "2026-01-10T15:12:04.640Z"
+    },
+    {
+      "id": "5db9",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671333"
+      },
+      "status": "PAID",
+      "createdAt": "2026-01-10T15:13:28.723Z"
+    },
+    {
+      "id": "13ff",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671333"
+      },
+      "status": "DELIVERED",
+      "createdAt": "2026-01-11T09:59:14.470Z"
+    },
+    {
+      "id": "84cc",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671333"
+      },
+      "status": "PAID",
+      "createdAt": "2026-01-11T09:59:26.567Z"
+    },
+    {
+      "id": "a452",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671333"
+      },
+      "status": "PAID",
+      "createdAt": "2026-01-11T09:59:49.589Z"
+    },
+    {
+      "id": "b680",
+      "userId": "3e9a",
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "total": 100,
+      "paymentMethod": "COD",
+      "address": {
+        "id": 1766674797161,
+        "name": "stark",
+        "phone": "+491823676",
+        "street": "JM Road",
+        "city": "Manjeshwar",
+        "state": "Kerala",
+        "pincode": "671333"
+      },
+      "status": "PAID",
+      "createdAt": "2026-01-11T11:35:34.379Z"
     }
   ]
 }

@@ -2,26 +2,29 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import api from "../api/api";
 import ProductCard from "../Components/productCard";
+import Pagination from "../Components/Pagination";
 
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useAuth } from "../context/AuthContext";
 
 const Category = () => {
-  const { id } = useParams(); // marvel | dc | manga
+  const { id } = useParams();
 
   const [products, setProducts] = useState([]);
   const [filtered, setFiltered] = useState([]);
   const [subCategory, setSubCategory] = useState("all");
   const [loading, setLoading] = useState(true);
 
+  // 🔹 PAGINATION STATE
+  const ITEMS_PER_PAGE = 5;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const { addToCart } = useCart();
   const { wishlist, toggleWishlist } = useWishlist();
   const { isAuthenticated } = useAuth();
 
-  /* =========================
-     FETCH PRODUCTS
-  ========================= */
+  // FETCH PRODUCTS
   useEffect(() => {
     setLoading(true);
     api
@@ -30,9 +33,7 @@ const Category = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  /* =========================
-     FILTER PRODUCTS
-  ========================= */
+  // FILTER PRODUCTS
   useEffect(() => {
     let data = products.filter(
       (product) => product.category === id
@@ -45,11 +46,16 @@ const Category = () => {
     }
 
     setFiltered(data);
+    setCurrentPage(1); // reset page on filter change
   }, [products, id, subCategory]);
 
-  /* =========================
-     MANGA SUB CATEGORIES
-  ========================= */
+  // 🔹 PAGINATION LOGIC
+  const lastIndex = currentPage * ITEMS_PER_PAGE;
+  const firstIndex = lastIndex - ITEMS_PER_PAGE;
+  const paginatedProducts = filtered.slice(firstIndex, lastIndex);
+  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+
+  // MANGA SUB CATEGORIES
   const mangaSubCategories = [
     ...new Set(
       products
@@ -70,8 +76,7 @@ const Category = () => {
 
   return (
     <div className="space-y-12 pb-16">
-
-      {/* ================= HEADER ================= */}
+      {/* HEADER */}
       <div className="text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold uppercase tracking-widest">
           {id}
@@ -83,7 +88,7 @@ const Category = () => {
         </p>
       </div>
 
-      {/* ================= MANGA FILTER ================= */}
+      {/* MANGA FILTER */}
       {id === "manga" && (
         <div className="flex flex-wrap gap-3 justify-center">
           <button
@@ -113,14 +118,14 @@ const Category = () => {
         </div>
       )}
 
-      {/* ================= PRODUCT GRID ================= */}
+      {/* PRODUCT GRID */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-        {filtered.length === 0 ? (
+        {paginatedProducts.length === 0 ? (
           <p className="text-center col-span-full font-bold">
             No comics found.
           </p>
         ) : (
-          filtered.map((product) => (
+          paginatedProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -132,6 +137,13 @@ const Category = () => {
           ))
         )}
       </div>
+
+      {/* PAGINATION COMPONENT */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        setCurrentPage={setCurrentPage}
+      />
     </div>
   );
 };

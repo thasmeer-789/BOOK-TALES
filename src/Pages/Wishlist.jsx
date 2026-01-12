@@ -9,7 +9,7 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
 const Wishlist = () => {
-  const { wishlist, toggleWishlist } = useWishlist();
+  const { wishlist, toggleWishlist, clearWishlist } = useWishlist();
   const { cart, addToCart } = useCart();
   const { isAuthenticated } = useAuth();
 
@@ -83,9 +83,23 @@ const Wishlist = () => {
 
   return (
     <div className="max-w-6xl mx-auto py-16 space-y-10">
-      <h1 className="text-5xl font-extrabold tracking-widest">
-        MY WISHLIST
-      </h1>
+
+      {/* HEADER + CLEAR BUTTON */}
+      <div className="flex justify-between items-center">
+        <h1 className="text-5xl font-extrabold tracking-widest">
+          MY WISHLIST
+        </h1>
+
+        <button
+          onClick={clearWishlist}
+          className="px-4 py-2 bg-red-500 text-black font-extrabold
+                     border-4 border-black rounded-lg
+                     shadow-[4px_4px_0_#000]
+                     hover:-translate-y-0.5 transition"
+        >
+          CLEAR WISHLIST
+        </button>
+      </div>
 
       {wishlistItems.map((item) => {
         const isInCart = cart.some(
@@ -116,7 +130,7 @@ const Wishlist = () => {
 
             <div className="flex flex-col gap-3">
 
-              {/* ADD TO CART */}
+              {/* MOVE TO CART */}
               <button
                 disabled={isInCart || movingId === item.id}
                 onClick={() => {
@@ -125,20 +139,7 @@ const Wishlist = () => {
                   addToCart(item.id);
                   toggleWishlist(item.id);
 
-                  toast((t) => (
-                    <span className="font-bold">
-                      Moved to cart 🛒
-                      <button
-                        onClick={() => {
-                          toggleWishlist(item.id);
-                          toast.dismiss(t.id);
-                        }}
-                        className="ml-3 underline text-blue-600"
-                      >
-                        UNDO
-                      </button>
-                    </span>
-                  ));
+                  toast.success("Moved to cart 🛒");
 
                   setTimeout(() => setMovingId(null), 400);
                 }}
